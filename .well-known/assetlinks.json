@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sudokujourney.android",
+      "sha256_cert_fingerprints": [
+        "29:0F:9D:E5:12:FF:04:17:E9:57:8E:40:6D:26:7A:4C:ED:E7:85:31:F3:80:9C:08:55:D6:80:4B:F7:9A:F8:53"
+      ]
+    }
+  }
+]

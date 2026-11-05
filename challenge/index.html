@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play your friend's exact Sudoku puzzle in Sudoku Journey.">
+  <meta name="referrer" content="no-referrer">
+  <title>Friend Challenge — Sudoku Journey</title>
+  <style>
+    :root { color-scheme: light; --paper:#f5efdf; --ink:#26372d; --sage:#647b69; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+      color:var(--ink); background:radial-gradient(circle at 18% 12%,#ffffffbf,transparent 34%),
+      linear-gradient(145deg,var(--paper),#e7dcc3); font-family:Georgia,"Times New Roman",serif; }
+    main { width:min(640px,100%); padding:clamp(24px,7vw,52px); text-align:center;
+      background:#ffffff73; border:1px solid #26372d2e; border-radius:24px 8px 24px 8px;
+      box-shadow:0 18px 60px #26372d1f; }
+    .mark { width:62px; height:62px; display:grid; place-items:center; margin:0 auto 20px;
+      border-radius:50%; color:white; background:var(--sage); font-size:29px; }
+    .eyebrow { color:var(--sage); font-size:.9rem; letter-spacing:.12em; }
+    h1 { margin:12px 0; font-size:clamp(2rem,8vw,3rem); font-weight:500; }
+    p { margin:20px auto; max-width:490px; font-size:1.08rem; line-height:1.65; }
+    .install { display:inline-block; padding:15px 24px; min-height:48px; margin:8px 0;
+      border-radius:999px; color:white; background:var(--sage); font-weight:bold; text-decoration:none; }
+    .install:hover { background:var(--ink); }
+    a:focus-visible, select:focus-visible { outline:3px solid var(--ink); outline-offset:5px; }
+    .help { padding-top:20px; border-top:1px solid #26372d2e; font-size:.97rem; }
+    footer { margin-top:25px; font-size:.88rem; }
+    footer a { color:var(--ink); text-underline-offset:3px; }
+    .language-picker { margin:24px auto 0; max-width:290px; }
+    .language-picker label { display:block; margin-bottom:8px; font-size:.9rem; }
+    select { width:100%; min-height:44px; padding:9px 12px; border:1px solid #26372d66;
+      border-radius:8px; background:var(--paper); color:var(--ink); font:inherit; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">数</div>
+    <div class="eyebrow">SUDOKU JOURNEY</div>
+    <h1 data-i18n="heading">Friend Challenge</h1>
+    <p data-i18n="intro">Your friend shared a Sudoku Journey challenge or result. Open the app to play the same puzzle or compare your times.</p>
+    <a class="install" data-i18n="install" href="https://play.google.com/store/apps/details?id=com.sudokujourney.android" rel="noreferrer">Install on Google Play</a>
+    <p data-i18n="instruction">Install Sudoku Journey, then return to your message and tap the challenge link again.</p>
+    <p class="help" data-i18n="help">Already installed? A browser inside a messaging app, or your Android link settings,
+      may keep the link here. Open the original link in your normal browser, or enable
+      “Open supported links” for Sudoku Journey in Android Settings, then tap the original message link again.</p>
+    <div class="language-picker" id="language-picker" hidden>
+      <label for="page-language" data-i18n="language">Language</label>
+      <select id="page-language"></select>
+    </div>
+    <footer><a id="privacy-link" data-i18n="privacy" href="https://sudoku-journey-84eac.web.app/privacy-policy/?lang=en" rel="noreferrer">Privacy Policy</a></footer>
+  </main>
+  <script id="challenge-localization">
+    (() => {
+      "use strict";
+      // Page language affects presentation only. The original invitation/result URL is never rewritten.
+      const languages = [
+        ["en", "English"], ["ja", "日本語"], ["de", "Deutsch"], ["fr", "Français"],
+        ["es", "Español"], ["it", "Italiano"], ["ko", "한국어"], ["pt-BR", "Português (Brasil)"],
+        ["el", "Ελληνικά"], ["zh-Hant", "繁體中文"], ["pl", "Polski"], ["tr", "Türkçe"],
+        ["ar", "العربية"], ["th", "ไทย"], ["id", "Bahasa Indonesia"]
+      ];
+      const translations = {
+        en: {
+          heading: "Friend Challenge",
+          intro: "Your friend shared a Sudoku Journey challenge or result. Open the app to play the same puzzle or compare your times.",
+          install: "Install on Google Play",
+          instruction: "Install Sudoku Journey, then return to your message and tap the challenge link again.",
+          help: "Already installed? A browser inside a messaging app, or your Android link settings, may keep the link here. Open the original link in your normal browser, or enable “Open supported links” for Sudoku Journey in Android Settings, then tap the original message link again.",
+          privacy: "Privacy Policy", language: "Language"
+        },
+        ja: {
+          heading: "フレンドチャレンジ",
+          intro: "友達が Sudoku Journey の挑戦または結果を共有しました。アプリを開いて同じ問題を解いたり、タイムを比べたりしましょう。",
+          install: "Google Play でインストール",
+          instruction: "Sudoku Journey をインストールしたら、メッセージに戻って挑戦のリンクをもう一度タップしてください。",
+          help: "インストール済みですか？メッセージアプリ内のブラウザや Android のリンク設定によって、このページが開くことがあります。元のリンクを普段使うブラウザで開くか、Android の設定で Sudoku Journey の「対応リンクを開く」を有効にしてから、元のメッセージのリンクをもう一度タップしてください。",
+          privacy: "プライバシーポリシー", language: "言語"
+        },
+        de: {
+          heading: "Freundes-Challenge",
+          intro: "Jemand hat eine Herausforderung oder ein Ergebnis aus Sudoku Journey mit dir geteilt. Öffne die App, um dasselbe Rätsel zu lösen oder eure Zeiten zu vergleichen.",
+          install: "Bei Google Play installieren",
+          instruction: "Installiere Sudoku Journey, kehre dann zu deiner Nachricht zurück und tippe erneut auf den Link zur Herausforderung.",
+          help: "Schon installiert? Der Browser einer Nachrichten-App oder deine Android-Linkeinstellungen können dafür sorgen, dass sich diese Seite öffnet. Öffne den ursprünglichen Link in deinem gewohnten Browser oder aktiviere in den Android-Einstellungen für Sudoku Journey „Unterstützte Links öffnen“. Tippe dann erneut auf den Link in der ursprünglichen Nachricht.",
+          privacy: "Datenschutzerklärung", language: "Sprache"
+        },
+        fr: {
+          heading: "Défi entre amis",
+          intro: "Un ami a partagé un défi ou un résultat Sudoku Journey. Ouvrez l’application pour résoudre la même grille ou comparer vos temps.",
+          install: "Installer sur Google Play",
+          instruction: "Installez Sudoku Journey, puis revenez à votre message et touchez à nouveau le lien du défi.",
+          help: "L’application est déjà installée ? Le navigateur intégré à votre messagerie ou les paramètres de liens Android peuvent ouvrir cette page. Ouvrez le lien d’origine dans votre navigateur habituel, ou activez « Ouvrir les liens compatibles » pour Sudoku Journey dans les paramètres Android. Touchez ensuite à nouveau le lien du message d’origine.",
+          privacy: "Politique de confidentialité", language: "Langue"
+        },
+        es: {
+          heading: "Reto entre amigos",
+          intro: "Un amigo ha compartido un reto o un resultado de Sudoku Journey. Abre la aplicación para resolver el mismo Sudoku o comparar vuestros tiempos.",
+          install: "Instalar desde Google Play",
+          instruction: "Instala Sudoku Journey, vuelve a tu mensaje y toca de nuevo el enlace del reto.",
+          help: "¿Ya está instalada? El navegador de una aplicación de mensajes o los ajustes de enlaces de Android pueden hacer que se abra esta página. Abre el enlace original en tu navegador habitual o activa «Abrir enlaces compatibles» para Sudoku Journey en los ajustes de Android. Después, toca de nuevo el enlace del mensaje original.",
+          privacy: "Política de privacidad", language: "Idioma"
+        },
+        it: {
+          heading: "Sfida tra amici",
+          intro: "Un amico ha condiviso una sfida o un risultato di Sudoku Journey. Apri l’app per risolvere lo stesso schema o confrontare i vostri tempi.",
+          install: "Installa da Google Play",
+          instruction: "Installa Sudoku Journey, poi torna al messaggio e tocca di nuovo il link della sfida.",
+          help: "L’app è già installata? Il browser di un’app di messaggistica o le impostazioni dei link di Android potrebbero aprire questa pagina. Apri il link originale nel tuo browser abituale oppure attiva «Apri link supportati» per Sudoku Journey nelle impostazioni di Android. Poi tocca di nuovo il link nel messaggio originale.",
+          privacy: "Informativa sulla privacy", language: "Lingua"
+        },
+        ko: {
+          heading: "친구 챌린지",
+          intro: "친구가 Sudoku Journey 도전 또는 결과를 공유했습니다. 앱을 열어 같은 퍼즐을 풀거나 서로의 시간을 비교해 보세요.",
+          install: "Google Play에서 설치",
+          instruction: "Sudoku Journey를 설치한 뒤 메시지로 돌아가 도전 링크를 다시 눌러 주세요.",
+          help: "이미 설치하셨나요? 메시지 앱의 내장 브라우저나 Android 링크 설정 때문에 이 페이지가 열릴 수 있습니다. 원래 링크를 평소 사용하는 브라우저에서 열거나 Android 설정에서 Sudoku Journey의 ‘지원되는 링크 열기’를 켠 뒤, 원래 메시지의 링크를 다시 눌러 주세요.",
+          privacy: "개인정보처리방침", language: "언어"
+        },
+        "pt-BR": {
+          heading: "Desafio entre amigos",
+          intro: "Um amigo compartilhou um desafio ou resultado do Sudoku Journey. Abra o aplicativo para resolver o mesmo Sudoku ou comparar seus tempos.",
+          install: "Instalar pelo Google Play",
+          instruction: "Instale o Sudoku Journey, volte à mensagem e toque novamente no link do desafio.",
+          help: "Já instalou? O navegador de um aplicativo de mensagens ou as configurações de links do Android podem abrir esta página. Abra o link original no navegador que costuma usar ou ative “Abrir links compatíveis” para o Sudoku Journey nas configurações do Android. Depois, toque novamente no link da mensagem original.",
+          privacy: "Política de Privacidade", language: "Idioma"
+        },
+        el: {
+          heading: "Πρόκληση φίλου",
+          intro: "Ένας φίλος μοιράστηκε μια πρόκληση ή ένα αποτέλεσμα του Sudoku Journey. Άνοιξε την εφαρμογή για να παίξεις το ίδιο Sudoku ή να συγκρίνετε τους χρόνους σας.",
+          install: "Εγκατάσταση από το Google Play",
+          instruction: "Εγκατάστησε το Sudoku Journey, επέστρεψε στο μήνυμά σου και πάτησε ξανά τον σύνδεσμο της πρόκλησης.",
+          help: "Το έχεις ήδη εγκαταστήσει; Ο ενσωματωμένος περιηγητής μιας εφαρμογής μηνυμάτων ή οι ρυθμίσεις συνδέσμων του Android μπορεί να ανοίγουν αυτή τη σελίδα. Άνοιξε τον αρχικό σύνδεσμο στον συνηθισμένο σου περιηγητή ή ενεργοποίησε το «Άνοιγμα υποστηριζόμενων συνδέσμων» για το Sudoku Journey στις Ρυθμίσεις Android. Έπειτα πάτησε ξανά τον σύνδεσμο στο αρχικό μήνυμα.",
+          privacy: "Πολιτική απορρήτου", language: "Γλώσσα"
+        },
+        "zh-Hant": {
+          heading: "好友挑戰",
+          intro: "好友分享了 Sudoku Journey 挑戰或結果。開啟應用程式，即可遊玩相同的數獨或比較彼此的時間。",
+          install: "從 Google Play 安裝",
+          instruction: "安裝 Sudoku Journey 後，請回到訊息，再次點選挑戰連結。",
+          help: "已經安裝了嗎？通訊應用程式的內建瀏覽器或 Android 連結設定可能會讓連結停留在此頁。請用平常使用的瀏覽器開啟原始連結，或在 Android 設定中為 Sudoku Journey 啟用「開啟支援的連結」，然後再次點選原始訊息中的連結。",
+          privacy: "隱私權政策", language: "語言"
+        },
+        pl: {
+          heading: "Wyzwanie od znajomego",
+          intro: "Znajomy udostępnił wyzwanie lub wynik z Sudoku Journey. Otwórz aplikację, aby rozwiązać tę samą łamigłówkę lub porównać wasze czasy.",
+          install: "Zainstaluj z Google Play",
+          instruction: "Zainstaluj Sudoku Journey, wróć do wiadomości i ponownie dotknij linku do wyzwania.",
+          help: "Aplikacja jest już zainstalowana? Przeglądarka w komunikatorze lub ustawienia linków w Androidzie mogą otwierać tę stronę. Otwórz oryginalny link w swojej zwykłej przeglądarce albo włącz „Otwieraj obsługiwane linki” dla Sudoku Journey w ustawieniach Androida. Następnie ponownie dotknij linku w oryginalnej wiadomości.",
+          privacy: "Polityka prywatności", language: "Język"
+        },
+        tr: {
+          heading: "Arkadaş Mücadelesi",
+          intro: "Arkadaşınız Sudoku Journey’den bir meydan okuma veya sonuç paylaştı. Aynı bulmacayı çözmek veya sürelerinizi karşılaştırmak için uygulamayı açın.",
+          install: "Google Play’den yükle",
+          instruction: "Sudoku Journey’yi yükleyin, ardından mesajınıza dönüp meydan okuma bağlantısına tekrar dokunun.",
+          help: "Zaten yüklü mü? Bir mesajlaşma uygulamasının tarayıcısı veya Android bağlantı ayarlarınız bu sayfayı açıyor olabilir. Orijinal bağlantıyı her zamanki tarayıcınızda açın ya da Android Ayarları’nda Sudoku Journey için “Desteklenen bağlantıları aç” seçeneğini etkinleştirin. Ardından orijinal mesajdaki bağlantıya tekrar dokunun.",
+          privacy: "Gizlilik Politikası", language: "Dil"
+        },
+        ar: {
+          heading: "تحدّي صديق",
+          intro: "شارك صديقك تحدّياً أو نتيجة من Sudoku Journey. افتح التطبيق لحل اللغز نفسه أو لمقارنة وقتيكما.",
+          install: "التثبيت من Google Play",
+          instruction: "ثبّت Sudoku Journey، ثم عُد إلى رسالتك واضغط على رابط التحدّي مرة أخرى.",
+          help: "هل التطبيق مثبّت بالفعل؟ قد يفتح الرابط هنا بسبب المتصفّح المدمج في تطبيق المراسلة أو إعدادات الروابط في Android. افتح الرابط الأصلي في متصفّحك المعتاد، أو فعّل «فتح الروابط المتوافقة» لتطبيق Sudoku Journey في إعدادات Android، ثم اضغط على الرابط في الرسالة الأصلية مرة أخرى.",
+          privacy: "سياسة الخصوصية", language: "اللغة"
+        },
+        th: {
+          heading: "คำท้าจากเพื่อน",
+          intro: "เพื่อนแชร์คำท้าหรือผลการเล่นจาก Sudoku Journey เปิดแอปเพื่อเล่นปริศนาเดียวกันหรือเปรียบเทียบเวลาของคุณทั้งคู่",
+          install: "ติดตั้งจาก Google Play",
+          instruction: "ติดตั้ง Sudoku Journey แล้วกลับไปที่ข้อความและแตะลิงก์คำท้าอีกครั้ง",
+          help: "ติดตั้งแล้วใช่ไหม? เบราว์เซอร์ภายในแอปส่งข้อความหรือการตั้งค่าลิงก์ของ Android อาจทำให้ลิงก์เปิดหน้านี้ เปิดลิงก์ต้นฉบับในเบราว์เซอร์ที่คุณใช้ตามปกติ หรือเปิด «เปิดลิงก์ที่รองรับ» สำหรับ Sudoku Journey ในการตั้งค่า Android แล้วแตะลิงก์ในข้อความต้นฉบับอีกครั้ง",
+          privacy: "นโยบายความเป็นส่วนตัว", language: "ภาษา"
+        },
+        id: {
+          heading: "Tantangan Teman",
+          intro: "Teman Anda membagikan tantangan atau hasil Sudoku Journey. Buka aplikasi untuk memainkan teka-teki yang sama atau membandingkan waktu kalian.",
+          install: "Instal dari Google Play",
+          instruction: "Instal Sudoku Journey, lalu kembali ke pesan dan ketuk lagi tautan tantangan.",
+          help: "Sudah terinstal? Browser dalam aplikasi pesan atau pengaturan tautan Android dapat membuka halaman ini. Buka tautan asli di browser yang biasa Anda gunakan, atau aktifkan “Buka tautan yang didukung” untuk Sudoku Journey di Setelan Android, lalu ketuk lagi tautan dalam pesan asli.",
+          privacy: "Kebijakan Privasi", language: "Bahasa"
+        }
+      };
+      function matchLanguage(preference) {
+        if (typeof preference !== "string" || preference.length > 100) return null;
+        const parts = preference.trim().replace(/_/g, "-").toLowerCase().split("-");
+        if (!/^[a-z]{2,3}$/.test(parts[0]) || parts.slice(1).some(part => !/^[a-z0-9]{1,8}$/.test(part))) return null;
+        const language = parts[0];
+        if (language === "pt") return "pt-BR";
+        if (language === "id" || language === "in") return "id";
+        if (language === "zh") {
+          // Only an explicit Traditional script or a Traditional-region default maps to Hant.
+          const script = /^[a-z]{4}$/.test(parts[1] || "") ? parts[1] : null;
+          if (script) return script === "hant" ? "zh-Hant" : null;
+          const region = parts[1];
+          return ["tw", "hk", "mo"].includes(region) ? "zh-Hant" : null;
+        }
+        return languages.some(([tag]) => tag === language) ? language : null;
+      }
+      const select = document.getElementById("page-language");
+      for (const [tag, autonym] of languages) {
+        const option = document.createElement("option");
+        option.value = tag;
+        option.lang = tag;
+        option.dir = tag === "ar" ? "rtl" : "ltr";
+        option.textContent = autonym;
+        select.appendChild(option);
+      }
+      function render(tag) {
+        if (!Object.prototype.hasOwnProperty.call(translations, tag)) tag = "en";
+        const text = translations[tag];
+        document.documentElement.lang = tag;
+        document.documentElement.dir = tag === "ar" ? "rtl" : "ltr";
+        document.title = text.heading + " — Sudoku Journey";
+        document.querySelector('meta[name="description"]').content = text.intro;
+        for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = text[node.dataset.i18n];
+        document.getElementById("privacy-link").href = "https://sudoku-journey-84eac.web.app/privacy-policy/?lang=" + encodeURIComponent(tag);
+        select.value = tag;
+      }
+      const queryLanguage = new URLSearchParams(window.location.search).get("lang");
+      const browserLanguages = Array.isArray(navigator.languages) ? navigator.languages : [];
+      const preferences = [queryLanguage, ...browserLanguages, navigator.language];
+      render(preferences.map(matchLanguage).find(Boolean) || "en");
+      select.addEventListener("change", () => render(select.value));
+      document.getElementById("language-picker").hidden = false;
+    })();
+  </script>
+</body>
+</html>
